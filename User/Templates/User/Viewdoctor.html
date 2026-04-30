@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <style>
+       <style>
+/* Glass effect for table container */
+.table-responsive {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.table-responsive:hover {
+    transform: translateY(-3px);
+}
+
+/* Table styles */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: linear-gradient(45deg, #0d6efd, #20c997);
+    color: white;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    border-top: 1px solid #dee2e6;
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(13, 110, 253, 0.1);
+    cursor: pointer;
+}
+
+/* Doctor image */
+.doctor-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #0d6efd;
+    transition: transform 0.3s ease;
+}
+
+.doctor-img:hover {
+    transform: scale(1.1);
+}
+
+/* Star rating */
+.fa-star {
+    font-size: 16px;
+    margin-right: 2px;
+}
+
+.star-light {
+    color: #e0e0e0;
+}
+
+/* Request button */
+.btn-request {
+    background: linear-gradient(45deg, #0d6efd, #20c997);
+    color: #fff;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.btn-request:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Responsive tweaks */
+@media(max-width: 768px) {
+    .table-responsive {
+        padding: 10px;
+    }
+
+    .doctor-img {
+        width: 50px;
+        height: 50px;
+    }
+}
+</style>
+    </style>
+</head>
+
+<body>
+
+    <div class="container content-wrapper py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+
+                <div class="card shadow-lg glass-card p-4">
+
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <h4 class="card-title">
+                            <i class="bi bi-person-badge"></i> Doctor List
+                        </h4>
+                        <p class="text-muted small mb-0">
+                            View and send appointment requests
+                        </p>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="mb-4 search-wrapper">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="searchDoctor" class="form-control search-box"
+                            placeholder="Search doctor by name...">
+                    </div>
+
+                    <div class="table-responsive">
+                        <form action="" method="post">
+                             <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-filter-circle"></i> Category Type
+                        </label>
+                        <select name="sel_category" id="sel_category" class="form-select">
+                            <option value="">-- Select Type --</option>
+                          {% for i in category %}
+                        <option value="{{i.id}}">{{i.category_name}}</option>
+                        {% endfor %}
+                        </select>
+                    </div>
+                        <table class="table table-hover align-middle text-center" id="doctor-result">
+
+
+                            <thead>
+                                <tr>
+                                    <th>SLNO</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Contact</th>
+                                    <th>Photo</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for i,j in DoctorData %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td class="fw-semibold">{{ i.doctor_name }}</td>
+                                    <td>{{ i.doctor_email }}</td>
+                                    <td>
+                                        <span class="badge bg-success px-3 py-2">
+                                            {{ i.doctor_contact }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <img src="{{ i.doctor_photo.url }}" class="doctor-img">
+                                    </td>
+                                    <td>{% for k in ar %}
+                                        {% if k <= j %} <i class="fa-solid fa-star text-warning"></i>
+                                            {% else %}
+                                            <i class="fa-solid fa-star star-light"></i>
+                                            {% endif %}
+                                            {% endfor %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'User:Request' i.id %}" class="btn btn-request"
+                                            onclick="return confirm('Send appointment request to this doctor?')">
+                                            <i class="bi bi-send"></i> Send Request
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-muted py-4">
+                                        <i class="bi bi-info-circle"></i> No doctors available
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Search Script -->
+    <script>
+        document.getElementById("searchDoctor").addEventListener("keyup", function () {
+            let value = this.value.toLowerCase();
+            document.querySelectorAll("tbody tr").forEach(function (row) {
+                row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+            });
+        });
+    </script>
+
+
+
+<!-- jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $("#sel_category").change(function () {
+        var categoryId = $(this).val();
+        var url = "{% url 'User:AjaxDoc' %}";  // the AJAX view URL
+
+        $.ajax({
+            url: url,
+            data: { catid: categoryId },
+            success: function (data) {
+                $("#doctor-result").html(data); // replace tbody content
+            },
+            error: function () {
+                alert("Error loading doctors. Try again!");
+            }
+        });
+    });
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+{% extends 'Admin/Header.html' %}
+{% block title %}Admin Profile{% endblock %}
+
+{% block content %}
+<br>
+<br>
+
+<style>
+    .profile-section {
+        min-height: 90vh;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 15px;
+    }
+
+    .profile-card {
+        width: 100%;
+        max-width: 420px;
+        backdrop-filter: blur(18px);
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 25px;
+        box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        color: white;
+        transition: all 0.4s ease;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 55px rgba(0,0,0,0.35);
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -60px auto 20px;
+        border: 6px solid rgba(255,255,255,0.3);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .profile-avatar i {
+        font-size: 75px;
+        color: #764ba2;
+    }
+
+    .admin-badge {
+        background: rgba(255,255,255,0.2);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+
+    .info-box {
+        background: rgba(255,255,255,0.15);
+        padding: 12px 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+
+    .info-label {
+        font-size: 13px;
+        opacity: 0.8;
+    }
+
+    .info-value {
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .edit-btn {
+        background: white;
+        color: #764ba2;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: 0.3s;
+    }
+
+    .edit-btn:hover {
+        background: #5a3dc2;
+        color: white;
+    }
+</style>
+
+<div class="profile-section">
+
+    <div class="profile-card text-center p-4 pt-5">
+
+        <!-- Avatar -->
+        <div class="profile-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <!-- Name -->
+        <h3 class="fw-bold mb-1">{{ admin.admin_name }}</h3>
+        <div class="admin-badge">Administrator</div>
+
+        <!-- Info -->
+        <div class="info-box text-start">
+            <div class="info-label">
+                <i class="bi bi-envelope-fill me-2"></i>Email
+            </div>
+            <div class="info-value">{{ admin.admin_email }}</div>
+        </div>
+
+        <div class="info-box text-start">
+            <div class="info-label">
+                <i class="bi bi-telephone-fill me-2"></i>Contact
+            </div>
+            <div class="info-value">{{ admin.admin_contact }}</div>
+        </div>
+
+        <div class="info-box text-start">
+            <div class="info-label">
+                <i class="bi bi-lock-fill me-2"></i>Password
+            </div>
+            <div class="info-value">••••••••</div>
+        </div>
+
+        <!-- Button -->
+        <a href="#" class="btn edit-btn w-100 py-2 mt-3">
+            <i class="bi bi-pencil-square me-2"></i>Edit Profile
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+</script>
+{% endif %}
+{% endblock %}

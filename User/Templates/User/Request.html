@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REQUEST</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: url("{% static 'Main/assets/img/Doctorbackimg.avif' %}") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            position: relative;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            animation: fadeIn 0.6s ease-in-out;
+            padding: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .card-title {
+            font-weight: 700;
+            background: linear-gradient(45deg, #0d6efd, #20c997);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        input, textarea {
+            border-radius: 12px;
+            padding: 8px;
+        }
+
+        input[type="submit"] {
+            border-radius: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            resize: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container content-wrapper py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg glass-card">
+
+                <!-- Form Header -->
+                <div class="text-center mb-4">
+                    <h4 class="card-title"><i class="bi bi-send-fill"></i> Submit Request</h4>
+                    <p class="text-muted small mb-0">Fill out the form to send a request</p>
+                </div>
+
+                <!-- Request Form -->
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="txt_date" class="form-label">Date</label>
+                        <input type="date" name="txt_date" id="txt_date" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txt_content" class="form-label">Content</label>
+                        <textarea name="txt_content" id="txt_content" class="form-control" placeholder="Enter Content" required></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <input type="submit" value="Submit" class="btn btn-primary px-4">
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+    window.location = "{% url 'User:Viewdoctor' %}";
+</script>
+{% endif %}
+
+</body>
+</html>

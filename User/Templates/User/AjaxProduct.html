@@ -1,0 +1,136 @@
+<style>
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+/* Card Container */
+.table-card{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* Table Styling */
+.product-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.product-table thead{
+    background:#2c3e50;
+    color:#fff;
+}
+
+.product-table th,
+.product-table td{
+    padding:12px 10px;
+    text-align:center;
+}
+
+.product-table th{
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.5px;
+}
+
+.product-table tbody tr{
+    border-bottom:1px solid #eee;
+    transition:0.3s;
+}
+
+.product-table tbody tr:hover{
+    background:#f2f7ff;
+}
+
+/* Image */
+.product-table img{
+    width:120px;
+    border-radius:8px;
+}
+
+/* Price */
+.price{
+    font-weight:600;
+    color:#27ae60;
+}
+.price:before{
+    content:"₹ ";
+}
+
+/* Button */
+.add-btn{
+    background:#3498db;
+    color:#fff;
+    padding:7px 16px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    display:inline-block;
+}
+.add-btn:hover{
+    background:#2c80b4;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .product-table{
+        font-size:13px;
+    }
+    .product-table img{
+        width:80px;
+    }
+}
+</style>
+
+
+<div class="table-card">
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>SLNO</th>
+                <th>Seller</th>
+                <th>Name</th>
+                <th>Details</th>
+                <th>Price</th>
+                <th>Photo</th>
+                <th>Type</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for i in productData %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.seller.seller_name}}</td>
+                <td>{{i.product_name}}</td>
+                <td>{{i.product_details}}</td>
+                <td class="price">{{i.product_price}}</td>
+                <td><img src="{{i.product_photo.url}}" alt=""></td>
+                <td>{{i.product_type.type_name}}</td>
+                <td>{{i.brand.brand_name}}</td>
+                <td>{{i.productcategory.productcategory_name}}</td>
+                <td>
+                    <a href="{% url 'User:AddCart' i.id %}" class="add-btn">
+                        Add to Cart
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+    window.location = "{% url 'User:AjaxProduct' %}";
+</script>
+{% endif %}

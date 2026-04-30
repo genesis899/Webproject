@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Request</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: url("{% static 'Main/assets/img/Doctorbackimg.avif' %}") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            position: relative;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            transition: 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Table styling */
+        .table thead {
+            background: linear-gradient(45deg, #0d6efd, #20c997);
+            color: white;
+        }
+
+        .table tbody tr:hover {
+            background-color: rgba(13, 110, 253, 0.08);
+            transition: 0.2s ease;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            background: linear-gradient(45deg, #0d6efd, #20c997);
+            border: none;
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .btn-success, .btn-danger {
+            transition: 0.3s ease;
+        }
+
+        .btn-success:hover,
+        .btn-danger:hover {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border-radius: 12px;
+        }
+
+        h3 {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5 content-wrapper">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-11">
+
+            <div class="glass-card shadow-lg p-4">
+
+                <h3 class="text-center mb-4 text-primary">
+                    View Requests
+                </h3>
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th>SLNO</th>
+                                <th>User</th>
+                                <th>Date</th>
+                                <th>Content</th>
+                                <th>To Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in RequestData %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                <td>{{i.user_id.user_name}}</td>
+                                <td>{{i.request_date}}</td>
+                                <td>{{i.request_content}}</td>
+                                <td>{{i.request_todate}}</td>
+                                <td>
+
+                                    {% if i.request_status == 0 %}
+
+                                        <a href="{% url 'Doctor:acceptrequest' i.id %}" 
+                                           class="btn btn-success btn-sm rounded-3">
+                                            Accept
+                                        </a>
+
+                                        <a href="{% url 'Doctor:rejectrequest' i.id %}" 
+                                           class="btn btn-danger btn-sm rounded-3">
+                                            Reject
+                                        </a>
+
+                                    {% elif i.request_status == 1 %}
+
+                                        <span class="badge bg-success">Accepted</span><br>
+
+                                        <a href="{% url 'Doctor:rejectrequest' i.id %}" 
+                                           class="btn btn-danger btn-sm rounded-3 mt-2">
+                                            Reject
+                                        </a>
+
+                                        <a href="{% url 'Doctor:AddAmount' i.id %}" 
+                                           class="btn btn-custom btn-sm rounded-3 mt-2">
+                                            Add Amount
+                                        </a>
+
+                                    {% elif i.request_status == 2 %}
+
+                                        <span class="badge bg-danger">Rejected</span><br>
+
+                                        <a href="{% url 'Doctor:acceptrequest' i.id %}" 
+                                           class="btn btn-success btn-sm rounded-3 mt-2">
+                                            Accept
+                                        </a>
+
+                                    {% elif i.request_status == 3 %}
+
+                                        <span class="badge bg-primary">
+                                            Amount Added
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Doctor:Viewrequest' %}"
+</script>
+{% endif %}
+
+</body>
+</html>
